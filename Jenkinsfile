@@ -1,3 +1,4 @@
+
 pipeline {
 
     agent any
@@ -13,20 +14,25 @@ pipeline {
 
         stage('Maven Build') {
             steps {
-                bat '"C:\\maven\\apache-maven-3.10.2\\bin\\mvn.cmd" clean compile'
+                dir('TestNG') {
+                    bat '"C:\\maven\\apache-maven-3.10.2\\bin\\mvn.cmd" clean compile'
+                }
             }
         }
 
         stage('TestNG Execution') {
             steps {
-                bat '"C:\\maven\\apache-maven-3.10.2\\bin\\mvn.cmd" test'
+                dir('TestNG') {
+                    bat '"C:\\maven\\apache-maven-3.10.2\\bin\\mvn.cmd" test'
+                }
             }
         }
     }
 
     post {
         always {
-            junit 'target/surefire-reports/TEST-*.xml'
+            junit testResults: '**/target/surefire-reports/TEST-*.xml',
+                  allowEmptyResults: true
         }
 
         success {
