@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite">
+  <test thread-count="5" name="Test">
+  <parameter name="username" value="Santosh"></parameter>
+   <parameter name="password" value="Santosh@123"></parameter>
+    <classes>
+   <!--   <class name="Santosh.TestNG.GetWindowHandleExp"/>
+      <class name="Santosh.TestNG.AppTest"/>
+       <class name="Santosh.TestNG.MyClass1"/>
+        <class name="Santosh.TestNG.MyClass2"/>-->
+      
+        <class name="Santosh.TestNG.DataProviderExample"/>
+        <class name="Santosh.TestNG.Santosh_Web_Demo"/>
+    
+      
+    </classes> 
+  </test> <!-- Test -->
+</suite> <!-- Suite -->
